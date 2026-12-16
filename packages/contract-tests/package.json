@@ -1,0 +1,13 @@
+{
+  "name": "@aether/contract-tests",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "devDependencies": {
+    "@aether/core": "0.0.0"
+  }
+}

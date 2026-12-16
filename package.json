@@ -1,0 +1,63 @@
+{
+  "name": "aether",
+  "version": "0.0.0",
+  "description": "See what your AI agents actually did. Self-hosted traces for every agent, tool call and prompt. Nothing leaves localhost.",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "hamzaakr",
+  "homepage": "https://github.com/hamzaakr/aether#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamzaakr/aether.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hamzaakr/aether/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "observability",
+    "opentelemetry",
+    "otlp",
+    "llm",
+    "multi-agent",
+    "claude-code",
+    "tracing",
+    "self-hosted",
+    "local-first"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/model",
+    "packages/otlp",
+    "packages/adapter-claude-code",
+    "packages/adapter-codex-cli",
+    "packages/adapter-gemini-cli",
+    "packages/adapter-opencode",
+    "packages/report",
+    "packages/store",
+    "packages/db",
+    "packages/client",
+    "packages/server",
+    "packages/cli",
+    "packages/contract-tests"
+  ],
+  "scripts": {
+    "clean": "node -e \"const fs=require('node:fs');for(const d of fs.readdirSync('packages'))fs.rmSync('packages/'+d+'/dist',{recursive:true,force:true})\"",
+    "aether": "node packages/cli/dist/src/aether-bin.js",
+    "build": "tsc -b",
+    "fuzz:otlp": "npm run build && node packages/otlp/dist/test/fuzz-long.js",
+    "lint": "biome ci .",
+    "policy": "node tools/policy-check.mjs && node tools/lockfile-check.mjs",
+    "test": "node --disallow-code-generation-from-strings --test \"packages/*/dist/test/**/*.test.js\" && node --test \"tools/*.test.mjs\"",
+    "check": "npm run lint && npm run clean && npm run build && npm run policy && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3"
+  }
+}

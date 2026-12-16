@@ -1,0 +1,21 @@
+{
+  "name": "@aether/db",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    }
+  },
+  "dependencies": {
+    "@aether/core": "0.0.0",
+    "@aether/model": "0.0.0",
+    "@aether/report": "0.0.0"
+  }
+}

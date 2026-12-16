@@ -1,0 +1,31 @@
+{
+  "name": "@aether/cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/main.d.ts",
+      "default": "./dist/src/main.js"
+    }
+  },
+  "bin": {
+    "aether": "./dist/src/aether-bin.js"
+  },
+  "dependencies": {
+    "@aether/adapter-claude-code": "0.0.0",
+    "@aether/adapter-codex-cli": "0.0.0",
+    "@aether/adapter-gemini-cli": "0.0.0",
+    "@aether/adapter-opencode": "0.0.0",
+    "@aether/client": "0.0.0",
+    "@aether/core": "0.0.0",
+    "@aether/db": "0.0.0",
+    "@aether/report": "0.0.0",
+    "@aether/server": "0.0.0",
+    "@aether/store": "0.0.0"
+  }
+}
