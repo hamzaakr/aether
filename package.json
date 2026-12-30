@@ -56,7 +56,7 @@
     "check": "npm run lint && npm run clean && npm run build && npm run policy && npm test"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "24.19.5",
     "typescript": "6.0.3"
   }
